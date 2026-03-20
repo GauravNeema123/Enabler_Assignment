@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* 
+  Enabler V2.0 
+  Brand new UI style with Bright Teal & Rose Custom Theme 
+*/
+@theme {
+  --color-primary: #0f766e; /* Teal 700 */
+  --color-primary-hover: #115e59; /* Teal 800 */
+  --color-bg-base: #f0fdfa; /* Teal 50 */
+  --color-surface: #ffffff; /* White */
+  --color-surface-hover: #f8fafc; /* Slate 50 */
+  --color-border-subtle: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-text-main: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-faint: #94a3b8;
+  --color-green-main: #059669; /* Emerald 600 */
+  --color-amber-main: #d97706; /* Amber 600 */
+  --color-red-main: #e11d48; /* Rose 600 */
+}
+
+body {
+  @apply bg-[var(--color-bg-base)] text-[var(--color-text-main)] font-sans antialiased h-screen overflow-hidden;
+}
+
+#root {
+  @apply h-full;
+}
+
+/* Custom scrollbar for better dark mode look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-hover);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+@layer base {
+  table {
+    @apply w-full text-sm text-left border-collapse;
+  }
+  thead th {
+    @apply px-4 py-3 bg-[var(--color-surface-hover)] font-semibold text-xs uppercase tracking-wider text-[var(--color-text-muted)] border-b border-[var(--color-border)] sticky top-0;
+  }
+  tbody td {
+    @apply px-4 py-3 border-b border-[var(--color-border)] text-[var(--color-text-main)] align-middle transition-colors;
+  }
+  tbody tr:hover td {
+    @apply bg-[var(--color-surface-hover)]/50;
+  }
+  input[type="file"] {
+    @apply text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100;
+  }
+}
+
+.upload-zone {
+  @apply border-2 border-dashed border-[var(--color-border)] rounded-xl p-8 text-center cursor-pointer transition-colors bg-[var(--color-surface)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-hover)];
+}
+.upload-zone.drag {
+  @apply border-[var(--color-primary)] bg-[var(--color-surface-hover)];
+}
+.upload-zone.selected {
+  @apply border-solid border-[var(--color-green-main)] bg-[var(--color-green-main)]/10;
+}
+.upload-icon {
+  @apply w-10 h-10 mx-auto mb-3 text-[var(--color-text-muted)] transition-colors;
+}
+.upload-zone:hover .upload-icon {
+  @apply text-[var(--color-primary)];
+}
+.upload-zone.selected .upload-icon {
+  @apply text-[var(--color-green-main)];
+}
+
